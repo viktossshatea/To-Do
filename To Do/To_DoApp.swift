@@ -6,12 +6,15 @@
 //
 
 import SwiftUI
+import SwiftData
 
 @main
 struct To_DoApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            TasksView()
+                .modelContainer(for: [TaskModel.self])
+                .environmentObject(ViewModel())
         }
     }
 }
